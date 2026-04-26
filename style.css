@@ -1,0 +1,146 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f0f0f;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  color: #f0f0f0;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.clock {
+  font-size: 72px;
+  font-weight: 200;
+  letter-spacing: 4px;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.alarm-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.label {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #888;
+}
+
+input[type="time"] {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  color: #f0f0f0;
+  font-size: 32px;
+  padding: 12px 20px;
+  outline: none;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="time"]:focus {
+  border-color: #555;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  padding: 12px 32px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: opacity 0.2s;
+}
+
+.btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #ffffff;
+  color: #0f0f0f;
+}
+
+.btn-primary:not(:disabled):hover {
+  opacity: 0.85;
+}
+
+.btn-secondary {
+  background: #2a2a2a;
+  color: #f0f0f0;
+  border: 1px solid #444;
+}
+
+.btn-secondary:not(:disabled):hover {
+  background: #333;
+}
+
+.status {
+  font-size: 13px;
+  color: #666;
+  letter-spacing: 1px;
+}
+
+.status.active {
+  color: #aaffaa;
+}
+
+/* アラーム発火オーバーレイ */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.alert-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.bell {
+  font-size: 80px;
+  animation: ring 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes ring {
+  from { transform: rotate(-15deg); }
+  to   { transform: rotate(15deg); }
+}
+
+.alert-box p {
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: 4px;
+}

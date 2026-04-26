@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alarm</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="clock" id="clock">00:00:00</div>
+
+    <div class="alarm-section">
+      <label class="label">アラーム時刻</label>
+      <input type="time" id="alarmTime" />
+    </div>
+
+    <div class="buttons">
+      <button id="setBtn" class="btn btn-primary">セット</button>
+      <button id="cancelBtn" class="btn btn-secondary" disabled>キャンセル</button>
+    </div>
+
+    <div class="status" id="status">アラームは設定されていません</div>
+  </div>
+
+  <div class="overlay hidden" id="overlay">
+    <div class="alert-box">
+      <div class="bell">🔔</div>
+      <p>時間です！</p>
+      <button class="btn btn-primary" id="stopBtn">止める</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
